@@ -758,126 +758,139 @@
 
                 <!-- PROJECT GRID -->
 
-                <div class="grid grid-cols-1 md:grid-cols-2
-                            gap-14 md:gap-10 lg:gap-16">
+                
+<div class="grid grid-cols-1 md:grid-cols-2
+            gap-x-10 lg:gap-x-14
+            gap-y-16 lg:gap-y-20">
 
+    <article
+        v-for="(project, index) in projects"
+        :key="project.title"
+        class="project-card reveal min-w-0 flex flex-col"
+        :class="'delay-' + ((index % 2) + 1)"
+    >
 
-                    <article v-for="(project,index) in projects" :key="project.title"
-                        class="project-card reveal min-w-0" :class="[
-                                'delay-' + ((index % 2) + 1),
-                                index % 2 === 1 ? 'md:mt-24' : ''
-                             ]">
+        <!-- PROJECT IMAGE -->
 
+        <a
+            :href="project.link"
+            :target="project.link === '#' ? '_self' : '_blank'"
+            :rel="project.link === '#' ? '' : 'noopener noreferrer'"
+            :aria-label="'View ' + project.title"
+            class="block"
+        >
 
-                        <!-- PROJECT IMAGE -->
+            <div class="relative aspect-[1.35/1]
+                        overflow-hidden bg-[#18181d]
+                        group rounded-sm">
 
-                        <a :href="project.link" :target="project.link === '#' ? '_self' : '_blank'"
-                            :rel="project.link === '#' ? '' : 'noopener noreferrer'"
-                            :aria-label="'View ' + project.title" class="block">
+                <img
+                    :src="project.image"
+                    :alt="project.title"
+                    loading="lazy"
+                    class="w-full h-full object-cover
+                           opacity-75 group-hover:opacity-100
+                           group-hover:scale-105
+                           transition duration-700"
+                />
 
-                            <div class="relative aspect-[1.35/1]
-                                        overflow-hidden bg-[#18181d]
-                                        group rounded-sm">
+                <!-- IMAGE OVERLAY -->
 
-                                <img :src="project.image" :alt="project.title" loading="lazy" class="w-full h-full object-cover
-                                            opacity-75 group-hover:opacity-100
-                                            group-hover:scale-110
-                                            transition duration-1000">
+                <div class="absolute inset-0
+                            bg-black/30 opacity-0
+                            group-hover:opacity-100
+                            transition duration-500
+                            flex items-center justify-center">
 
+                    <div class="w-20 h-20 md:w-24 md:h-24
+                                rounded-full bg-violet-400
+                                text-black flex items-center
+                                justify-center text-[9px]
+                                font-bold tracking-widest
+                                scale-75 group-hover:scale-100
+                                transition duration-500">
 
-                                <!-- IMAGE OVERLAY -->
+                        VIEW PROJECT ↗
 
-                                <div class="absolute inset-0
-                                            bg-black/30 opacity-0
-                                            group-hover:opacity-100
-                                            transition duration-500
-                                            flex items-center justify-center">
-
-                                    <div class="w-24 h-24 rounded-full
-                                                bg-violet-400 text-black
-                                                flex items-center justify-center
-                                                text-[9px] font-bold
-                                                tracking-widest
-                                                scale-75 group-hover:scale-100
-                                                transition duration-500">
-
-                                        VIEW PROJECT ↗
-
-                                    </div>
-
-                                </div>
-
-
-                                <!-- PROJECT NUMBER -->
-
-                                <span class="absolute top-5 left-5
-                                             text-[9px] tracking-widest
-                                             bg-black/50 backdrop-blur-md
-                                             border border-white/10
-                                             px-4 py-2 rounded-full">
-
-                                    PROJECT 0{{ index + 1 }}
-
-                                </span>
-
-                            </div>
-
-                        </a>
-
-
-
-                        <!-- PROJECT DETAILS -->
-
-                        <div class="flex justify-between items-start
-                                    gap-4 pt-6">
-
-                            <div class="min-w-0">
-
-                                <h3 class="serif text-2xl md:text-3xl
-                                           font-medium">
-
-                                    {{ project.title }}
-
-                                </h3>
-
-
-                                <p class="text-xs text-violet-300/80 mt-2">
-
-                                    {{ project.category }}
-
-                                </p>
-
-
-                                <!-- TECHNOLOGIES -->
-
-                                <div class="flex flex-wrap gap-2 mt-5">
-
-                                    <span v-for="tech in project.technologies" :key="tech" class="border border-white/10
-                                                 bg-white/[0.03]
-                                                 rounded-full px-3 py-1.5
-                                                 text-[9px] text-zinc-400">
-
-                                        {{ tech }}
-
-                                    </span>
-
-                                </div>
-
-                            </div>
-
-
-                            <span class="text-[10px] text-zinc-500
-                                         whitespace-nowrap pt-2">
-
-                                {{ project.year }}
-
-                            </span>
-
-                        </div>
-
-                    </article>
+                    </div>
 
                 </div>
+
+                <!-- PROJECT NUMBER -->
+
+                <span class="absolute top-4 left-4
+                             text-[9px] tracking-widest
+                             bg-black/50 backdrop-blur-md
+                             border border-white/10
+                             px-4 py-2 rounded-full">
+
+                    PROJECT {{ index + 1 < 10 ? '0' : '' }}{{ index + 1 }}
+
+                </span>
+
+            </div>
+
+        </a>
+
+        <!-- PROJECT DETAILS -->
+
+        <div class="flex flex-col flex-1 pt-6">
+
+            <!-- TITLE + YEAR -->
+
+            <div class="flex justify-between items-start gap-4">
+
+                <div class="min-w-0">
+
+                    <h3 class="serif text-2xl md:text-3xl
+                               font-medium leading-tight">
+
+                        {{ project.title }}
+
+                    </h3>
+
+                    <p class="text-xs text-violet-300/80 mt-2">
+
+                        {{ project.category }}
+
+                    </p>
+
+                </div>
+
+                <span class="text-[10px] text-zinc-500
+                             whitespace-nowrap pt-2">
+
+                    {{ project.year }}
+
+                </span>
+
+            </div>
+
+            <!-- TECHNOLOGIES -->
+
+            <div class="flex flex-wrap gap-2 mt-5">
+
+                <span
+                    v-for="tech in project.technologies"
+                    :key="tech"
+                    class="border border-white/10
+                           bg-white/[0.03]
+                           rounded-full px-3 py-1.5
+                           text-[9px] text-zinc-400"
+                >
+
+                    {{ tech }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</div>
+
 
             </section>
 
