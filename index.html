@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#09090b">
+    <meta name="description"
+        content="Personal portfolio of a creative web developer building thoughtful digital experiences.">
+
+    <title>Ian Codes — Creative Web Developer</title>
+
+    <!-- Vue 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+            background: #09090b;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        ::selection {
+            background: #a78bfa;
+            color: #09090b;
+        }
+
+        /* PRELOADER */
+        .preloader {
+            transition: opacity .8s ease, visibility .8s ease;
+        }
+
+        .preloader.done {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .loader-line::after {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #a78bfa;
+            transform: translateX(-100%);
+            animation: loading 1.2s ease forwards;
+        }
+
+        @keyframes loading {
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* MOBILE MENU */
+        .mobile-navigation {
+            clip-path: circle(0% at 92% 5%);
+            transition:
+                clip-path .8s cubic-bezier(.77, 0, .18, 1),
+                opacity .5s ease,
+                visibility .5s ease;
+        }
+
+        .mobile-navigation.open {
+            clip-path: circle(150% at 92% 5%);
+        }
+
+        .menu-line {
+            transition: transform .3s ease;
+        }
+
+        .menu-toggle.open .menu-line:first-child {
+            transform: translateY(3px) rotate(45deg);
+        }
+
+        .menu-toggle.open .menu-line:last-child {
+            transform: translateY(-3px) rotate(-45deg);
+        }
+
+        /* MARQUEE */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 28s linear infinite;
+        }
+
+        .marquee:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* SCROLL REVEAL */
+        .reveal,
+        .reveal-left,
+        .reveal-right {
+            opacity: 0;
+            transition:
+                opacity .9s cubic-bezier(.2, .7, .2, 1),
+                transform .9s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .reveal {
+            transform: translateY(45px);
+        }
+
+        .reveal-left {
+            transform: translateX(-45px);
+        }
+
+        .reveal-right {
+            transform: translateX(45px);
+        }
+
+        .reveal.active,
+        .reveal-left.active,
+        .reveal-right.active {
+            opacity: 1;
+            transform: translate(0, 0);
+        }
+
+        .delay-1 {
+            transition-delay: .12s;
+        }
+
+        .delay-2 {
+            transition-delay: .24s;
+        }
+
+        .delay-3 {
+            transition-delay: .36s;
+        }
+
+        .delay-4 {
+            transition-delay: .48s;
+        }
+
+        /* PARALLAX */
+        .parallax-image {
+            will-change: transform;
+        }
+
+        /* ACCESSIBILITY */
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal,
+            .reveal-left,
+            .reveal-right {
+                opacity: 1;
+                transform: none;
+            }
+
+            .parallax-image {
+                transform: none !important;
+            }
+
+            .marquee-track {
+                animation: none;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body class="bg-[#09090b] text-[#f4f4f5]">
+
+    <div id="app" v-cloak>
+
+        <!-- =========================================
+             BACKGROUND DECORATION
+        ========================================== -->
+
+        <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+
+            <div class="absolute -top-52 left-1/3 w-[550px] h-[550px]
+                        bg-violet-600/10 blur-[150px] rounded-full">
+            </div>
+
+            <div class="absolute top-[1000px] -right-52 w-[500px] h-[500px]
+                        bg-blue-600/10 blur-[150px] rounded-full">
+            </div>
+
+            <div class="absolute inset-0 opacity-[0.025]"
+                style="background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px); background-size: 60px 60px;">
+            </div>
+
+        </div>
+
+
+        <!-- =========================================
+             PRELOADER
+        ========================================== -->
+
+        <div class="preloader fixed inset-0 z-[9999] bg-[#09090b]
+                    text-white flex items-center justify-center" :class="{ done: loaded }">
+
+            <div class="text-center">
+
+                <h1 class="serif text-5xl md:text-6xl">
+                    {{ profile.name }}
+                </h1>
+
+                <div class="loader-line h-px w-44 bg-zinc-700 my-6 mx-auto overflow-hidden"></div>
+
+                <p class="text-[10px] tracking-[4px] uppercase text-zinc-500">
+                    Creative Developer
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================================
+             NAVIGATION
+        ========================================== -->
+
+        <header class="fixed top-0 left-0 w-full z-[1000]
+                       border-b border-white/[0.06] bg-[#09090b]/80
+                       backdrop-blur-xl transition-all duration-500" :class="isScrolled ? 'py-3' : 'py-5'">
+
+            <nav class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16
+                        flex justify-between items-center">
+
+                <!-- LOGO -->
+
+                <a href="#home" class="serif text-2xl md:text-3xl font-semibold tracking-tight">
+
+                    {{ profile.initials }}<span class="text-violet-400 italic">.</span>
+
+                </a>
+                <!-- <img class="w-15 h-15 rounded-full" src="Ian.png" alt=""> -->
+
+
+                <!-- DESKTOP LINKS -->
+
+                <div class="hidden md:flex items-center gap-8 lg:gap-10">
+
+                    <a v-for="item in navigation" :key="item.name" :href="item.href" class="relative text-xs text-zinc-400 hover:text-white
+                              transition-colors duration-300 group">
+
+                        {{ item.name }}
+
+                        <span class="absolute -bottom-2 left-0 w-0 h-px
+                                     bg-violet-400 group-hover:w-full
+                                     transition-all duration-300">
+                        </span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- NAV CTA -->
+
+                <a href="#contact" class="hidden md:inline-flex items-center gap-3
+                          border border-white/20 rounded-full px-5 py-3
+                          text-[10px] tracking-widest font-semibold
+                          hover:bg-white hover:text-black
+                          hover:border-white transition duration-300">
+
+                    LET'S CONNECT
+
+                    <span class="text-violet-400">↗</span>
+
+                </a>
+
+
+                <!-- MOBILE MENU BUTTON -->
+
+                <button class="menu-toggle md:hidden w-11 h-11
+                               border border-white/15 rounded-full
+                               flex flex-col items-center justify-center gap-[5px]
+                               hover:border-violet-400 transition" :class="{ open: menuOpen }" @click="toggleMenu"
+                    :aria-expanded="menuOpen" aria-label="Toggle navigation">
+
+                    <span class="menu-line w-4 h-px bg-white"></span>
+                    <span class="menu-line w-4 h-px bg-white"></span>
+
+                </button>
+
+            </nav>
+
+        </header>
+
+
+
+        <!-- =========================================
+             MOBILE FULLSCREEN MENU
+        ========================================== -->
+
+        <div class="mobile-navigation fixed inset-0 z-[990]
+                    bg-[#101014] text-white
+                    flex flex-col items-center justify-center
+                    opacity-0 invisible" :class="{ 'open opacity-100 visible': menuOpen }" :inert="!menuOpen">
+
+            <div class="absolute top-8 left-8">
+
+                <span class="serif text-3xl">
+                    {{ profile.initials }}<span class="text-violet-400">.</span>
+                </span>
+
+            </div>
+
+
+            <a v-for="(item,index) in navigation" :key="item.name" :href="item.href" class="mobile-nav-link serif text-5xl sm:text-6xl
+                      my-3 hover:text-violet-400 hover:italic
+                      transition duration-300" :style="{ transitionDelay: menuOpen ? (index * 0.08) + 's' : '0s' }"
+                @click="closeMenu">
+
+                {{ item.name }}
+
+            </a>
+
+
+            <p class="text-xs text-zinc-500 tracking-widest uppercase mt-10">
+                {{ profile.email }}
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================================
+             MAIN CONTENT
+        ========================================== -->
+
+        <main class="relative z-10">
+
+
+            <!-- =====================================
+                 HERO SECTION
+            ====================================== -->
+
+            <section id="home" class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16
+                            pt-36 md:pt-44 pb-20 md:pb-28 min-h-screen
+                            flex flex-col justify-center">
+
+
+
+                <!-- HERO TITLE -->
+
+                <div class="overflow-hidden">
+
+                    <h1 class="serif text-[clamp(55px,10vw,145px)]
+                               leading-[1.2] tracking-[-4px]
+                               md:tracking-[-7px] font-medium">
+
+                        <span class="block reveal">
+                            Designing
+                        </span>
+
+                        <span class="block md:text-right md:pr-[5%] reveal delay-1">
+
+                            <em class="text-violet-400 font-medium">digital</em>
+                            experiences.
+
+                        </span>
+
+                    </h1>
+
+                </div>
+
+
+                <!-- HERO BOTTOM -->
+
+                <div class="flex flex-col md:flex-row
+                            md:justify-between md:items-end
+                            gap-8 mt-10 md:mt-14">
+
+                    <p class="reveal delay-2 max-w-[390px]
+                              text-sm text-zinc-400 leading-8">
+
+                        {{ profile.description }}
+
+                    </p>
+
+
+                    <a href="#projects" class="reveal delay-3 inline-flex items-center
+                              gap-4 text-[10px] font-bold tracking-[2px]
+                              border-b border-violet-400/60 pb-3
+                              w-fit hover:gap-7 hover:text-violet-300
+                              transition-all duration-300">
+
+                        EXPLORE MY WORK
+
+                        <span class="text-violet-400 text-lg">↘</span>
+
+                    </a>
+
+                </div>
+
+
+                <!-- HERO IMAGE -->
+
+                <div class="hero-image-wrap relative h-[300px] sm:h-[400px]
+                            md:h-[500px] lg:h-[580px] mt-12 md:mt-20
+                            overflow-hidden rounded-sm bg-zinc-900 reveal">
+
+                    <div class="absolute inset-0 bg-gradient-to-t
+                                from-black/50 via-transparent to-transparent z-10">
+                    </div>
+
+                    <img :src="profile.heroImage" alt="Creative web development workspace" id="heroParallax" class="parallax-image w-full h-[120%] object-cover
+                                object-center opacity-80" fetchpriority="high">
+
+
+                    <div class="absolute bottom-6 left-6 md:bottom-9 md:left-10 z-20">
+
+                        <p class="text-[9px] md:text-xs text-white/80
+                                  tracking-[3px] uppercase">
+
+                            {{ profile.heroCaption }}
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="absolute top-6 right-6 z-20
+                                border border-white/20 backdrop-blur-md
+                                rounded-full px-4 py-2">
+
+                        <p class="text-[9px] tracking-widest text-white">
+                             INTRODUCTION
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 MOVING TEXT
+            ====================================== -->
+
+            <section class="marquee overflow-hidden
+                            border-y border-white/10 py-6 md:py-8">
+
+                <div class="marquee-track">
+
+                    <div v-for="n in 2" :key="n" class="flex">
+
+                        <span v-for="item in specialties" :key="item + n" class="serif text-2xl md:text-4xl
+                                     text-zinc-400 whitespace-nowrap
+                                     px-7 md:px-10">
+
+                            {{ item }}
+
+                            <span class="text-violet-400 ml-8">|</span>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 ABOUT SECTION
+            ====================================== -->
+
+            <section id="about" class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16
+                            py-24 md:py-36">
+
+                <div class="grid grid-cols-1 lg:grid-cols-[.8fr_1.2fr]
+                            gap-12 lg:gap-[10%] items-start">
+
+
+                    <!-- LEFT CONTENT -->
+
+                    <div class="reveal-left lg:sticky lg:top-32">
+
+                        <p class="text-[10px] tracking-[3px] text-violet-400
+                                  uppercase font-semibold mb-8">
+
+                             ABOUT ME
+
+                        </p>
+
+
+                        <h2 class="serif text-5xl md:text-7xl
+                                   leading-[1.05] font-medium">
+
+                            A little
+
+                            <em class="text-violet-400 block">about</em>
+
+                            me.
+
+                        </h2>
+
+
+                        <a href="#skills" class="inline-flex items-center gap-4 mt-10
+                                  text-[10px] tracking-widest font-semibold
+                                  border-b border-white/30 pb-3
+                                  hover:text-violet-300 hover:border-violet-400
+                                  transition duration-300">
+
+                            DISCOVER MORE
+
+                            <span>↘</span>
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- RIGHT CONTENT -->
+
+                    <div class="reveal-right">
+
+                        <h3 class="serif text-3xl sm:text-4xl
+                                   md:text-5xl leading-[1.35] font-medium">
+
+                            I'm a developer passionate about creating
+
+                            <span class="text-violet-400 italic">
+                                beautiful, functional
+                            </span>
+
+                            and meaningful digital experiences.
+
+                        </h3>
+
+
+                        <p class="text-sm text-zinc-400 leading-8
+                                  max-w-[520px] mt-8">
+
+                            {{ profile.about }}
+
+                        </p>
+
+
+                        <!-- ABOUT IMAGE -->
+
+                        <div class="relative h-[300px] sm:h-[400px]
+                                    md:h-[430px] mt-12 overflow-hidden
+                                    rounded-sm bg-zinc-900">
+
+                            <div class="absolute inset-0 bg-violet-500/10
+                                        mix-blend-overlay z-10">
+                            </div>
+
+                            <img :src="profile.aboutImage" alt="Creative digital development" loading="lazy" class="w-full h-full object-cover
+                                        opacity-75 hover:opacity-100
+                                        hover:scale-105 transition duration-700">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 SKILLS SECTION
+            ====================================== -->
+
+            <section id="skills" class="bg-[#111115] border-y border-white/[0.06]
+                            py-24 md:py-36">
+
+                <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
+
+
+                    <!-- SECTION HEADER -->
+
+                    <div class="flex flex-col md:flex-row
+                                md:justify-between md:items-end
+                                gap-8 mb-14 md:mb-16">
+
+                        <div class="reveal">
+
+                            <p class="text-[10px] tracking-[3px]
+                                      text-violet-400 uppercase
+                                      font-semibold mb-8">
+
+                                MY TOOLBOX
+
+                            </p>
+
+
+                            <h2 class="serif text-5xl md:text-7xl
+                                       leading-tight font-medium">
+
+                                Skills &
+
+                                <em class="text-violet-400">expertise.</em>
+
+                            </h2>
+
+                        </div>
+
+
+                        <p class="reveal delay-2 text-sm text-zinc-400
+                                  leading-8 max-w-[300px]">
+
+                            The tools and technologies I use to turn ideas into
+                            functional and engaging digital products.
+
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- SKILLS GRID -->
+
+                    <div class="grid grid-cols-2 md:grid-cols-3
+                                lg:grid-cols-4 border-t border-l
+                                border-white/10">
+
+                        <div v-for="(skill,index) in skills" :key="skill.name" class="reveal group min-h-[145px] md:min-h-[190px]
+                                    p-4 md:p-7 border-r border-b
+                                    border-white/10 flex flex-col
+                                    justify-between bg-transparent
+                                    hover:bg-violet-500/10
+                                    transition-all duration-500" :class="'delay-' + ((index % 4) + 1)">
+
+                            <span class="text-[10px] text-zinc-600
+                                         group-hover:text-violet-300
+                                         transition">
+
+                                {{ index + 1 < 10 ? '0' + (index + 1) : index + 1 }} </span>
+
+
+                                    <h3 class="serif text-xl sm:text-2xl
+                                       md:text-3xl font-medium
+                                       group-hover:text-violet-300
+                                       transition duration-300">
+
+                                        {{ skill.name }}
+
+                                    </h3>
+
+
+                                    <span class="text-[9px] md:text-[10px]
+                                         tracking-widest uppercase text-zinc-500">
+
+                                        {{ skill.category }}
+
+                                    </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 PROJECTS SECTION
+            ====================================== -->
+
+            <section id="projects" class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16
+                            py-24 md:py-36">
+
+
+                <!-- PROJECT HEADER -->
+
+                <div class="flex flex-col md:flex-row
+                            justify-between md:items-end gap-8
+                            mb-14 md:mb-16">
+
+                    <div class="reveal">
+
+                        <p class="text-[10px] tracking-[3px]
+                                  text-violet-400 uppercase
+                                  font-semibold mb-8">
+
+                            SELECTED WORK
+
+                        </p>
+
+
+                        <h2 class="serif text-5xl md:text-7xl
+                                   leading-tight font-medium">
+
+                            Things I've
+
+                            <em class="text-violet-400 block md:inline">
+                                created.
+                            </em>
+
+                        </h2>
+
+                    </div>
+
+
+                    <p class="reveal delay-2 text-sm text-zinc-400
+                              leading-8 max-w-[300px]">
+
+                        A selection of projects that represent my learning,
+                        creativity and passion for development.
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- PROJECT GRID -->
+
+                <div class="grid grid-cols-1 md:grid-cols-2
+                            gap-14 md:gap-10 lg:gap-16">
+
+
+                    <article v-for="(project,index) in projects" :key="project.title"
+                        class="project-card reveal min-w-0" :class="[
+                                'delay-' + ((index % 2) + 1),
+                                index % 2 === 1 ? 'md:mt-24' : ''
+                             ]">
+
+
+                        <!-- PROJECT IMAGE -->
+
+                        <a :href="project.link" :target="project.link === '#' ? '_self' : '_blank'"
+                            :rel="project.link === '#' ? '' : 'noopener noreferrer'"
+                            :aria-label="'View ' + project.title" class="block">
+
+                            <div class="relative aspect-[1.35/1]
+                                        overflow-hidden bg-[#18181d]
+                                        group rounded-sm">
+
+                                <img :src="project.image" :alt="project.title" loading="lazy" class="w-full h-full object-cover
+                                            opacity-75 group-hover:opacity-100
+                                            group-hover:scale-110
+                                            transition duration-1000">
+
+
+                                <!-- IMAGE OVERLAY -->
+
+                                <div class="absolute inset-0
+                                            bg-black/30 opacity-0
+                                            group-hover:opacity-100
+                                            transition duration-500
+                                            flex items-center justify-center">
+
+                                    <div class="w-24 h-24 rounded-full
+                                                bg-violet-400 text-black
+                                                flex items-center justify-center
+                                                text-[9px] font-bold
+                                                tracking-widest
+                                                scale-75 group-hover:scale-100
+                                                transition duration-500">
+
+                                        VIEW PROJECT ↗
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- PROJECT NUMBER -->
+
+                                <span class="absolute top-5 left-5
+                                             text-[9px] tracking-widest
+                                             bg-black/50 backdrop-blur-md
+                                             border border-white/10
+                                             px-4 py-2 rounded-full">
+
+                                    PROJECT 0{{ index + 1 }}
+
+                                </span>
+
+                            </div>
+
+                        </a>
+
+
+
+                        <!-- PROJECT DETAILS -->
+
+                        <div class="flex justify-between items-start
+                                    gap-4 pt-6">
+
+                            <div class="min-w-0">
+
+                                <h3 class="serif text-2xl md:text-3xl
+                                           font-medium">
+
+                                    {{ project.title }}
+
+                                </h3>
+
+
+                                <p class="text-xs text-violet-300/80 mt-2">
+
+                                    {{ project.category }}
+
+                                </p>
+
+
+                                <!-- TECHNOLOGIES -->
+
+                                <div class="flex flex-wrap gap-2 mt-5">
+
+                                    <span v-for="tech in project.technologies" :key="tech" class="border border-white/10
+                                                 bg-white/[0.03]
+                                                 rounded-full px-3 py-1.5
+                                                 text-[9px] text-zinc-400">
+
+                                        {{ tech }}
+
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <span class="text-[10px] text-zinc-500
+                                         whitespace-nowrap pt-2">
+
+                                {{ project.year }}
+
+                            </span>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 CONTACT SECTION
+            ====================================== -->
+
+            <section id="contact" class="relative overflow-hidden bg-[#111115]
+                            border-t border-white/10 py-24 md:py-36">
+
+
+                <!-- DECORATIVE GLOW -->
+
+                <div class="absolute -top-60 -right-32
+                            w-[500px] h-[500px] rounded-full
+                            bg-violet-600/10 blur-[130px]
+                            pointer-events-none">
+                </div>
+
+
+                <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
+
+                    <div class="relative z-10 max-w-[1000px] reveal">
+
+
+                        <p class="text-[10px] tracking-[3px]
+                                  text-violet-400 uppercase
+                                  font-semibold mb-10">
+
+                            LET'S WORK TOGETHER
+
+                        </p>
+
+
+                        <h2 class="serif text-[clamp(55px,10vw,125px)]
+                                   leading-[.98] tracking-[-3px]
+                                   font-medium">
+
+                            Have an idea?
+
+                            <br>
+
+                            Let's make it
+
+                            <br>
+
+                            <em class="text-violet-400">happen.</em>
+
+                        </h2>
+
+
+                        <p class="text-sm md:text-base text-zinc-400
+                                  leading-8 max-w-[420px] mt-9">
+
+                            I'm always open to new opportunities,
+                            collaborations and exciting projects.
+
+                            Let's create something meaningful together.
+
+                        </p>
+
+
+                        <a :href="'mailto:' + profile.email" class="inline-flex items-center gap-8
+                                  mt-10 px-7 py-5 rounded-full
+                                  bg-white text-black text-[10px]
+                                  font-bold tracking-widest
+                                  hover:bg-violet-400
+                                  hover:-translate-y-1
+                                  transition duration-300">
+
+                            GET IN TOUCH
+
+                            <span class="text-lg">↗</span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- =========================================
+             FOOTER
+        ========================================== -->
+
+        <footer class="relative z-10 bg-[#09090b]
+                       border-t border-white/10 py-8 md:py-10">
+
+            <div class="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-16">
+
+                <div class="flex flex-col md:flex-row
+                            justify-between items-start md:items-center
+                            gap-7">
+
+
+                    <!-- LOGO -->
+
+                    <a href="#home" class="serif text-3xl font-semibold">
+
+                        {{ profile.initials }}<span class="text-violet-400 italic">.</span>
+
+                    </a>
+
+
+
+                    <!-- SOCIAL LINKS -->
+
+                    <div class="flex flex-wrap gap-x-6 gap-y-4">
+
+                        <a v-for="social in socials" :key="social.name" :href="social.link"
+                            :target="social.external ? '_blank' : '_self'"
+                            :rel="social.external ? 'noopener noreferrer' : ''" class="text-xs text-zinc-500
+                                  hover:text-violet-300
+                                  transition duration-300">
+
+                            {{ social.name }} ↗
+
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- COPYRIGHT -->
+
+                    <p class="text-[10px] text-zinc-600">
+
+                        © {{ currentYear }} {{ profile.name }}.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+
+    <!-- =========================================
+         VUE.JS APPLICATION
+    ========================================== -->
+
+    <script>
+
+        const { createApp } = Vue;
+
+        createApp({
+
+            // =====================================
+            // DATA
+            // =====================================
+
+            data() {
+
+                return {
+
+                    loaded: false,
+
+                    isScrolled: false,
+
+                    menuOpen: false,
+
+                    currentYear: new Date().getFullYear(),
+
+                    observer: null,
+
+                    scrollHandler: null,
+
+                    resizeHandler: null,
+
+                    loadHandler: null,
+
+                    loadingTimeout: null,
+
+
+                    /* =================================
+                       PERSONAL INFORMATION
+                    ================================= */
+
+                    profile: {
+
+                        name: "Ian Codes",
+
+                        initials: "IG",
+
+                        status: "Available for opportunities",
+
+                        email: "your.email@gmail.com",
+
+                        description:
+                            "I build thoughtful digital experiences through creative design, clean development and a passion for the web.",
+
+                        about:
+                            "I enjoy combining design and technology to create websites that look great and work beautifully. I focus on responsive layouts, clean code and user-friendly experiences. Every project is an opportunity to learn, experiment and build something better.",
+
+                        heroCaption:
+                            "CREATIVITY MEETS TECHNOLOGY",
+
+                        heroImage:
+                            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=85",
+
+                        aboutImage:
+                            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85"
+
+                    },
+
+
+                    /* =================================
+                       NAVIGATION
+                    ================================= */
+
+                    navigation: [
+
+                        {
+                            name: "Home",
+                            href: "#home"
+                        },
+
+                        {
+                            name: "About",
+                            href: "#about"
+                        },
+
+                        {
+                            name: "Skills",
+                            href: "#skills"
+                        },
+
+                        {
+                            name: "Projects",
+                            href: "#projects"
+                        },
+
+                        {
+                            name: "Contact",
+                            href: "#contact"
+                        }
+
+                    ],
+
+
+                    /* =================================
+                       SPECIALTIES
+                    ================================= */
+
+                    specialties: [
+
+                        "WEB DEVELOPMENT",
+
+                        "USER EXPERIENCE",
+
+                        "CREATIVE DESIGN",
+
+                        "DIGITAL EXPERIENCES"
+
+                    ],
+
+
+                    /* =================================
+                       SKILLS
+                    ================================= */
+
+                    skills: [
+
+                        {
+                            name: "HTML5",
+                            category: "Structure"
+                        },
+
+                        {
+                            name: "CSS3",
+                            category: "Styling"
+                        },
+
+                        {
+                            name: "JavaScript",
+                            category: "Programming"
+                        },
+
+                        {
+                            name: "Vue.js",
+                            category: "Framework"
+                        },
+
+                        {
+                            name: "Tailwind",
+                            category: "CSS Framework"
+                        },
+
+                        {
+                            name: "Figma",
+                            category: "Prototype Design"
+                        },
+
+                        {
+                            name: "GitHub",
+                            category: "Collaboration"
+                        },
+
+                        {
+                            name: "Vercel",
+                            category: " Cloud hosting & deployment platform."
+                        },
+                        {
+                            name: "UI / UX",
+                            category: "Design"
+                        },
+                        {
+                            name: "React",
+                            category: "UI building"
+                        },
+                        {
+                            name: "Node.js",
+                            category: "Backend runtime"
+                        },
+                        {
+                            name: "SQLite",
+                            category: "Data storage"
+                        },
+
+
+                    ],
+
+
+                    /* =================================
+                       PROJECTS
+                    ================================= */
+
+                    projects: [
+
+                        {
+
+                            title: "Hotel & Resort Booking",
+
+                            category: "Web Application",
+
+                            year: "2026",
+
+                            image:
+                                "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85",
+
+                            technologies: [
+                                "Vue.js",
+                                "Tailwind CSS",
+                                "JavaScript"
+                            ],
+
+                            link: "#"
+
+                        },
+
+                        {
+
+                            title: "Student Management",
+
+                            category: "Dashboard Application",
+
+                            year: "2026",
+
+                            image:
+                                "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
+
+                            technologies: [
+                                "React",
+                                "Tailwind CSS",
+                                "JavaScript"
+                            ],
+
+                            link: "#"
+
+                        },
+
+                        {
+
+                            title: "JewelStock",
+
+                            category: "Inventory Management",
+
+                            year: "2026",
+
+                            image:
+                                "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1400&q=85",
+
+                            technologies: [
+                                "Vue.js",
+                                "Vite",
+                                "Tailwind CSS"
+                            ],
+
+                            link: "#"
+
+                        }
+
+                    ],
+
+
+                    /* =================================
+                       SOCIAL LINKS
+                    ================================= */
+
+                    socials: [
+
+                        {
+                            name: "GitHub",
+                            link: "https://github.com/iangreen22",
+                            external: true
+                        },
+
+                        {
+                            name: "LinkedIn",
+                            link: "https://www.linkedin.com/in/carl-eldrian-gerona-5930b6441/",
+                            external: true
+                        },
+
+                        {
+                            name: "Gmail",
+                            link: "mailto:carlgerona22@gmail.com",
+                            external: false
+                        },
+
+                        {
+                            name: "Upwork",
+                            link: "https://www.upwork.com/freelancers/~01e8f18c3a64572018",
+                            external: true
+                        }
+
+                    ]
+
+                };
+
+            },
+
+
+            // =====================================
+            // METHODS
+            // =====================================
+
+            methods: {
+
+
+                /* MOBILE MENU */
+
+                toggleMenu() {
+
+                    this.menuOpen = !this.menuOpen;
+
+                    document.body.classList.toggle(
+                        "menu-open",
+                        this.menuOpen
+                    );
+
+                },
+
+
+                closeMenu() {
+
+                    this.menuOpen = false;
+
+                    document.body.classList.remove("menu-open");
+
+                },
+
+
+                /* SCROLL HANDLING */
+
+                handleScroll() {
+
+                    this.isScrolled = window.scrollY > 40;
+
+                    this.updateParallax();
+
+                },
+
+
+                /* PARALLAX EFFECT */
+
+                updateParallax() {
+
+                    if (
+                        window.innerWidth < 768 ||
+                        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                    ) {
+
+                        const image = document.getElementById("heroParallax");
+
+                        if (image) {
+                            image.style.transform = "none";
+                        }
+
+                        return;
+
+                    }
+
+                    const image = document.getElementById("heroParallax");
+
+                    if (!image) return;
+
+                    const scrollY = window.scrollY;
+
+                    const movement = Math.min(scrollY * 0.12, 100);
+
+                    image.style.transform =
+                        `translate3d(0, ${movement}px, 0) scale(1.04)`;
+
+                },
+
+
+                /* SCROLL REVEAL */
+
+                initializeReveal() {
+
+                    const elements = document.querySelectorAll(
+                        ".reveal, .reveal-left, .reveal-right"
+                    );
+
+                    if (
+                        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                    ) {
+
+                        elements.forEach(element => {
+                            element.classList.add("active");
+                        });
+
+                        return;
+
+                    }
+
+                    if (!("IntersectionObserver" in window)) {
+
+                        elements.forEach(element => {
+                            element.classList.add("active");
+                        });
+
+                        return;
+
+                    }
+
+                    this.observer = new IntersectionObserver(
+
+                        (entries, observer) => {
+
+                            entries.forEach(entry => {
+
+                                if (entry.isIntersecting) {
+
+                                    entry.target.classList.add("active");
+
+                                    observer.unobserve(entry.target);
+
+                                }
+
+                            });
+
+                        },
+
+                        {
+                            threshold: 0.12,
+                            rootMargin: "0px 0px -40px 0px"
+                        }
+
+                    );
+
+
+                    elements.forEach(element => {
+
+                        this.observer.observe(element);
+
+                    });
+
+                },
+
+
+                /* CLOSE MENU ON RESIZE */
+
+                handleResize() {
+
+                    if (window.innerWidth > 768) {
+
+                        this.closeMenu();
+
+                    }
+
+                    this.updateParallax();
+
+                },
+
+
+                /* FINISH PRELOADER */
+
+                finishLoading() {
+
+                    this.loaded = true;
+
+                    this.$nextTick(() => {
+
+                        this.initializeReveal();
+
+                    });
+
+                }
+
+            },
+
+
+            // =====================================
+            // LIFECYCLE
+            // =====================================
+
+            mounted() {
+
+
+                /* PRELOADER */
+
+                const startPreloaderTimer = () => {
+
+                    if (this.loadingTimeout) return;
+
+                    this.loadingTimeout = setTimeout(() => {
+
+                        this.finishLoading();
+
+                    }, 900);
+
+                };
+
+
+                if (document.readyState === "complete") {
+
+                    startPreloaderTimer();
+
+                } else {
+
+                    this.loadHandler = () => {
+
+                        startPreloaderTimer();
+
+                    };
+
+                    window.addEventListener(
+                        "load",
+                        this.loadHandler,
+                        { once: true }
+                    );
+
+                    // Fallback if external resources load slowly.
+                    this.loadingTimeout = setTimeout(() => {
+
+                        this.finishLoading();
+
+                    }, 4000);
+
+                }
+
+
+                /* SCROLL EVENTS */
+
+                let ticking = false;
+
+                this.scrollHandler = () => {
+
+                    if (!ticking) {
+
+                        window.requestAnimationFrame(() => {
+
+                            this.handleScroll();
+
+                            ticking = false;
+
+                        });
+
+                        ticking = true;
+
+                    }
+
+                };
+
+
+                window.addEventListener(
+                    "scroll",
+                    this.scrollHandler,
+                    { passive: true }
+                );
+
+
+                /* RESIZE EVENTS */
+
+                this.resizeHandler = () => {
+
+                    this.handleResize();
+
+                };
+
+
+                window.addEventListener(
+                    "resize",
+                    this.resizeHandler
+                );
+
+
+                /* INITIAL STATE */
+
+                this.$nextTick(() => {
+
+                    this.handleScroll();
+
+                });
+
+            },
+
+
+            beforeUnmount() {
+
+                if (this.observer) {
+
+                    this.observer.disconnect();
+
+                }
+
+                if (this.loadingTimeout) {
+
+                    clearTimeout(this.loadingTimeout);
+
+                }
+
+                if (this.loadHandler) {
+
+                    window.removeEventListener(
+                        "load",
+                        this.loadHandler
+                    );
+
+                }
+
+                if (this.scrollHandler) {
+
+                    window.removeEventListener(
+                        "scroll",
+                        this.scrollHandler
+                    );
+
+                }
+
+                if (this.resizeHandler) {
+
+                    window.removeEventListener(
+                        "resize",
+                        this.resizeHandler
+                    );
+
+                }
+
+                document.body.classList.remove("menu-open");
+
+            }
+
+        }).mount("#app");
+
+    </script>
+
+</body>
+
+</html>
